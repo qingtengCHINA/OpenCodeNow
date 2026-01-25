@@ -81,7 +81,6 @@ OpenCodeNow/
 
 MIT License - 自由使用和分发。
 
-## 🙏 致谢
+## Buy me a coffee
 
-- [OpenCode](https://opencode.ai) - 优秀的 AI 编程助手
-- [create-dmg](https://github.com/create-dmg/create-dmg) - DMG 创建工具
+- [buymeacoffee.com/qingteng](https://buymeacoffee.com/qingteng)
