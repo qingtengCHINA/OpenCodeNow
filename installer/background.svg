@@ -1,0 +1,10 @@
+<svg width="740" height="494" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="740" height="494" fill="url(#bg)"/>
+  <text x="370" y="470" font-family="Arial" font-size="14" fill="#888" text-anchor="middle">Drag "Open Code Now" to Applications to install</text>
+</svg>

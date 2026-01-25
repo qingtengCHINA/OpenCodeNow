@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+AppleDouble
+._*
+*.swp
+*.swo
+
+# Build artifacts
+*.dmg
+*.iso
+
+# IDE
+.idea/
+.vscode/
+*.xcuserstate
+
+# Temporary
+tmp/
+temp/

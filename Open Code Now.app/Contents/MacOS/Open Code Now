@@ -1,0 +1,37 @@
+#!/bin/bash
+
+# Open Code Now - 自动进入 OpenCode
+# 功能：获取当前 Finder 目录并在该位置启动 opencode
+
+# 方法1: 获取 Finder 当前选中的文件/文件夹
+TARGET_PATH=$(osascript -e '
+tell application "Finder"
+    if (count of selection) > 0 then
+        set theItem to item 1 of selection
+        if kind of theItem is "Folder" or kind of theItem is "File Folder" then
+            return POSIX path of (theItem as alias)
+        else
+            return POSIX path of (container of theItem as alias)
+        end if
+    else
+        if (count of Finder windows) > 0 then
+            return POSIX path of (front window as alias)
+        else
+            return POSIX path of (desktop as alias)
+        end if
+    end if
+end tell
+')
+
+# 如果路径为空，回退到桌面
+if [ -z "$TARGET_PATH" ]; then
+    TARGET_PATH="$HOME/Desktop"
+fi
+
+# 打开终端并执行 opencode
+osascript << EOF
+tell application "Terminal"
+    activate
+    do script with command "cd '$TARGET_PATH' && clear && opencode"
+end tell
+EOF
