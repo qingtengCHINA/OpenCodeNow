@@ -4,11 +4,12 @@
 # 功能：获取当前 Finder 目录并在该位置启动 opencode
 
 # 方法1: 获取 Finder 当前选中的文件/文件夹
+# 按 AppleScript 的类别判断文件夹（class），不按显示名称（kind）：系统语言不同，kind 的文字不同
 TARGET_PATH=$(osascript -e '
 tell application "Finder"
     if (count of selection) > 0 then
         set theItem to item 1 of selection
-        if kind of theItem is "Folder" or kind of theItem is "File Folder" then
+        if class of theItem is folder or class of theItem is disk then
             return POSIX path of (theItem as alias)
         else
             return POSIX path of (container of theItem as alias)
@@ -21,7 +22,7 @@ tell application "Finder"
         end if
     end if
 end tell
-')
+' 2>/dev/null)
 
 # 如果路径为空，回退到桌面
 if [ -z "$TARGET_PATH" ]; then
@@ -29,9 +30,14 @@ if [ -z "$TARGET_PATH" ]; then
 fi
 
 # 打开终端并执行 opencode
-osascript << EOF
-tell application "Terminal"
-    activate
-    do script with command "cd '$TARGET_PATH' && clear && opencode"
-end tell
+# 路径作为参数传给 AppleScript，由 quoted form of 转义成安全的 shell 字符串：
+# 目录名里的引号、$、分号、反斜杠都只是文字，不会被当成命令
+osascript - "$TARGET_PATH" <<'EOF'
+on run argv
+    set targetPath to item 1 of argv
+    tell application "Terminal"
+        activate
+        do script "cd " & quoted form of targetPath & " && clear && opencode"
+    end tell
+end run
 EOF
